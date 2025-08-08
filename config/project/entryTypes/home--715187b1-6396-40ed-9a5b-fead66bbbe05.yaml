@@ -1,0 +1,40 @@
+color: blue
+description: null
+fieldLayouts:
+  abbcc157-042c-4b97-9b2d-2c6b9b14f292:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2025-07-07T22:08:29+00:00'
+            editCondition: null
+            elementCondition: null
+            fieldUid: 50827117-ad49-4539-bb65-421e8dc169ba # Home Sections
+            handle: null
+            includeInCards: false
+            instructions: null
+            label: null
+            providesThumbs: false
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 61b7de7e-d939-4a38-aac2-b57d04949e34
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: ea8fe456-e09d-47ab-a920-bb307e612af5
+        userCondition: null
+handle: home
+hasTitleField: false
+icon: house
+name: Home
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: Home
+titleTranslationKeyFormat: null
+titleTranslationMethod: site

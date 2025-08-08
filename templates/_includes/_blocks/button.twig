@@ -1,0 +1,8 @@
+{% set link = link ?? null %}
+{% set style = style ?? 'primary' %}
+
+{% if link %}
+	<a href="{{ link.url }}" {% if link.target %} target="{{ link.target }}" rel="noopener" {% endif %} class="btn {{ style }}">
+		{{ link.text }}
+	</a>
+{% endif %}

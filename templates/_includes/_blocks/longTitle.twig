@@ -1,0 +1,15 @@
+{% set title = entry.title %}
+{% set words = title|split(' ') %}
+{% set longWord = false %}
+
+{% for word in words %}
+    {% if word|length > 12 %}
+        {% set longWord = true %}
+    {% endif %}
+{% endfor %}
+
+{% if words|length == 1 or longWord %}
+    <h1 class="scale-text">{{ title }}</h1>
+{% else %}
+    <h1>{{ title }}</h1>
+{% endif %}

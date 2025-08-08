@@ -1,0 +1,8 @@
+baseUrl: $PRIMARY_SITE_URL
+handle: default
+hasUrls: true
+language: en
+name: workshoptwentytwo
+primary: true
+siteGroup: df24addb-eae0-4993-93be-c51b55174898 # workshoptwentytwo
+sortOrder: 1

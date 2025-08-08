@@ -1,0 +1,57 @@
+dateModified: 1754607859
+email:
+  fromEmail: ausbranham@gmail.com
+  fromName: workshoptwentytwo
+  transportType: craft\mail\transportadapters\Sendmail
+fs:
+  uploads:
+    hasUrls: true
+    name: Uploads
+    settings:
+      path: '@webroot/uploads'
+    type: craft\fs\Local
+    url: $PRIMARY_SITE_URL/uploads/
+meta:
+  __names__:
+    3b028c9b-d03a-4259-a43c-a8f03318b9b2: 'Button Link' # Button Link
+    4f4673cd-7d2f-44fd-a9ad-87db52027be7: Footer # Footer
+    4ff904bf-8434-4680-a134-8b664d4d24ce: Footer # Footer
+    8e0d6f73-2b7e-458b-aeb0-dfbc80f66754: Buttons # Buttons
+    12f9260b-110a-49f8-9c6f-bfeb5d36f103: Simple # Simple
+    0417c6a4-7146-493f-a1d3-c2eb3833560f: workshoptwentytwo # workshoptwentytwo
+    809a1094-11d6-4afe-99a2-85533914cc63: Offerings # Offerings
+    8866d906-3e82-4502-84cf-406b0d87c20f: Text # Text
+    367812a4-879e-4855-9b74-dffabbca02fe: Button # Button
+    715187b1-6396-40ed-9a5b-fead66bbbe05: Home # Home
+    05761143-f2f9-44b7-b9af-7a59965bfbc2: Home # Home
+    50827117-ad49-4539-bb65-421e8dc169ba: 'Home Sections' # Home Sections
+    ac878217-8082-4665-b3b9-8ba4fd262fdf: Asset # Asset
+    bdcb3e56-b905-4d78-a43c-650bad16b530: General # General
+    cc891148-699e-4d44-9638-f5c2267e4c48: 'Home Section' # Home Section
+    df24addb-eae0-4993-93be-c51b55174898: workshoptwentytwo # workshoptwentytwo
+    e33660a4-0610-4290-acf1-4697cadd2b14: 'Button Style' # Button Style
+    edafdc49-686f-4986-a0a6-daa9564bad0b: 'Plain Text' # Plain Text
+plugins:
+  ckeditor:
+    edition: standard
+    enabled: true
+    schemaVersion: 3.0.0.0
+  image-toolbox:
+    edition: pro
+    enabled: true
+    licenseKey: 27LT0GDI33RF9ZFVPTTPN1VW
+    schemaVersion: 1.0.0
+system:
+  edition: pro
+  live: true
+  name: workshoptwentytwo
+  retryDuration: null
+  schemaVersion: 5.8.0.3
+  timeZone: America/Los_Angeles
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

@@ -1,0 +1,23 @@
+{% extends "index" %}
+
+{% block content %}
+<style>
+	nav.border #builders {
+		fill: #fff !important;
+	}
+</style>
+<div class="landing error">
+	<div class="inner center-center">
+		<div class="text">
+				<h1>Construction hasn't even started.</h1>
+				<p>This page doesn't exist.</p>
+			{% include '_includes/_blocks/button' with {
+				link: '/',
+				label: 'Go home',
+				firstArrow: 'white-arrow',
+				secondArrow: 'white-arrow'
+			} %}
+		</div>
+	</div>
+</div>
+{% endblock %}

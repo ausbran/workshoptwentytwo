@@ -1,0 +1,90 @@
+color: null
+description: null
+fieldLayouts:
+  6e8ff6cf-eb1f-46da-824f-ad3350fe255d:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:5cff8955-dca0-4b5a-83df-944ded077197'
+      - 'layoutElement:2688ba67-034a-4520-98e8-48dfa899eed3'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2025-07-07T22:06:24+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            includeInCards: false
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            providesThumbs: false
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: bcab2f3a-1436-4803-ad26-5e2059b6a2f3
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-07-07T22:08:17+00:00'
+            editCondition: null
+            elementCondition: null
+            fieldUid: ac878217-8082-4665-b3b9-8ba4fd262fdf # Asset
+            handle: null
+            includeInCards: true
+            instructions: null
+            label: null
+            providesThumbs: false
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2688ba67-034a-4520-98e8-48dfa899eed3
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-07-07T22:08:17+00:00'
+            editCondition: null
+            elementCondition: null
+            fieldUid: 8866d906-3e82-4502-84cf-406b0d87c20f # Text
+            handle: null
+            includeInCards: true
+            instructions: null
+            label: null
+            providesThumbs: false
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5cff8955-dca0-4b5a-83df-944ded077197
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 292acc35-1727-456a-a3d1-bda613061b85
+        userCondition: null
+handle: homeSection
+hasTitleField: true
+icon: null
+name: 'Home Section'
+showSlugField: false
+showStatusField: false
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site

@@ -1,0 +1,110 @@
+html {
+  font-size: 16px;
+}
+* {
+  -webkit-font-smoothing: antialiased;
+  font-family: $base;
+  font-weight: normal;
+}
+strong {
+  font-weight: bold;
+}
+ul {
+  list-style: none !important;
+  margin-bottom: 5px;
+}
+li::before {
+  content: "+ ";
+  color: inherit;
+  margin-right: 0.5em;
+}
+h1,
+.h1 {
+  @include heading($h1);
+  line-height: 1.1em;
+}
+h2,
+.h2,
+.text-big {
+  @include heading($h2);
+  line-height: 1.1em;
+}
+h3,
+.h3 {
+  @include heading($h3);
+}
+h4,
+.h4,
+.h4 h3 {
+  //included .h4 h3 for projectInfo size variable
+  @include heading($h4);
+}
+h1,
+p {
+  margin: 0;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+p,
+a {
+  font-size: $p;
+  font-weight: normal;
+  line-height: 1.2em;
+  &.thin {
+    font-weight: 500;
+    line-height: 1.7em;
+  }
+}
+p a {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  color: $orange;
+  font-weight: bold;
+  &:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px; // Adjust if you want space between text and underline
+    width: 100%;
+    height: 2px; // Thickness of underline
+    background-color: $orange; // or use a specific color
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+  }
+}
+.text-small {
+  font-size: 0.8em;
+  margin-top: 8px;
+  display: inline-block;
+}
+@include respond-to-max($mobile) {
+  h1,
+  .h1 {
+    font-size: $h1-mobile;
+  }
+
+  h2,
+  .h2 {
+    font-size: $h2-mobile;
+  }
+
+  h3,
+  .h3 {
+    font-size: $h3-mobile;
+  }
+
+  h4,
+  .h4,
+  .h4 h3 {
+    font-size: $h4-mobile;
+  }
+  p {
+    font-size: $p-mobile;
+  }
+}

@@ -1,0 +1,22 @@
+"use strict";
+/*
+ * ATTENTION: The "eval" devtool has been used (maybe by default in mode: "development").
+ * This devtool is neither made for production nor for readable output files.
+ * It uses "eval()" calls to create a separate source file in the browser devtools.
+ * If you are trying to read the output file, select a different devtool (https://webpack.js.org/configuration/devtool/)
+ * or disable the default devtool with "devtool: false".
+ * If you are looking for production-ready output files, see mode: "production" (https://webpack.js.org/configuration/mode/).
+ */
+(self["webpackChunkpublic_html"] = self["webpackChunkpublic_html"] || []).push([["js_pages_home_js"],{
+
+/***/ "./js/pages/home.js":
+/*!**************************!*\
+  !*** ./js/pages/home.js ***!
+  \**************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   init: () => (/* binding */ init)\n/* harmony export */ });\nfunction init() {\n  const buttons = document.querySelectorAll(\".image-button\");\n  const texts = document.querySelectorAll(\".text-block\");\n  const textColumn = document.querySelector(\".column.text\");\n  const FADE_DURATION_DESKTOP = 500;\n  const FADE_DURATION_MOBILE = 300;\n  let activeIndex = 0;\n  function isMobile() {\n    return window.innerWidth <= 1000;\n  }\n  function switchText(newIndex) {\n    if (newIndex === activeIndex && !isMobile()) return;\n    const currentText = texts[activeIndex];\n    const nextText = texts[newIndex];\n\n    // Remove active from button/text\n    buttons[activeIndex].classList.remove(\"active\");\n    currentText.classList.remove(\"active\", \"active-entering\");\n    currentText.classList.add(\"hidden\");\n\n    // Add active to new button/text\n    buttons[newIndex].classList.add(\"active\");\n    nextText.classList.remove(\"hidden\");\n    nextText.classList.add(\"active-entering\");\n    const delay = isMobile() ? FADE_DURATION_MOBILE : FADE_DURATION_DESKTOP;\n    if (!isMobile()) {\n      document.body.style.overflow = \"hidden\";\n    }\n    setTimeout(() => {\n      if (!isMobile()) {\n        window.scrollTo(0, 0);\n        document.body.style.overflow = \"\";\n      }\n      nextText.classList.add(\"active\");\n      requestAnimationFrame(() => {\n        nextText.classList.remove(\"active-entering\");\n      });\n      activeIndex = newIndex;\n    }, delay);\n  }\n\n  // Handle image button clicks\n  buttons.forEach((button, i) => {\n    button.addEventListener(\"click\", () => {\n      if (isMobile()) {\n        if (textColumn) {\n          textColumn.classList.add(\"active\");\n        }\n      }\n      switchText(i);\n    });\n  });\n\n  // Handle close buttons\n  document.querySelectorAll(\".close\").forEach(button => {\n    button.addEventListener(\"click\", () => {\n      if (textColumn) {\n        textColumn.classList.remove(\"active\");\n      }\n      texts.forEach(el => {\n        el.classList.remove(\"active\", \"active-entering\");\n        el.classList.add(\"hidden\");\n      });\n      buttons.forEach(btn => btn.classList.remove(\"active\"));\n      activeIndex = 0;\n    });\n  });\n\n  // Initial state\n  if (isMobile()) {\n    texts.forEach(el => {\n      el.classList.remove(\"active\", \"active-entering\");\n      el.classList.add(\"hidden\");\n    });\n    buttons.forEach(btn => btn.classList.remove(\"active\"));\n  } else {\n    texts.forEach((el, i) => {\n      if (i === 0) {\n        el.classList.add(\"active\");\n        el.classList.remove(\"hidden\", \"active-entering\");\n      } else {\n        el.classList.remove(\"active\", \"active-entering\");\n        el.classList.add(\"hidden\");\n      }\n    });\n    buttons[0].classList.add(\"active\");\n  }\n\n  // Mobile scroll in-view hover replacement\n  if (isMobile()) {\n    const observer = new IntersectionObserver(entries => {\n      entries.forEach(entry => {\n        entry.target.classList.toggle(\"in-view\", entry.isIntersecting);\n      });\n    }, {\n      threshold: 0.7\n    });\n    buttons.forEach(el => observer.observe(el));\n  }\n}\n\n//# sourceURL=webpack://public_html/./js/pages/home.js?");
+
+/***/ })
+
+}]);

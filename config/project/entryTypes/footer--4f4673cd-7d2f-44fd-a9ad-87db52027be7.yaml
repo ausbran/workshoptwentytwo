@@ -1,0 +1,40 @@
+color: cyan
+description: null
+fieldLayouts:
+  829cdf31-0fd6-497c-be16-b2269f1ec8ba:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2025-07-07T20:28:02+00:00'
+            editCondition: null
+            elementCondition: null
+            fieldUid: 8e0d6f73-2b7e-458b-aeb0-dfbc80f66754 # Buttons
+            handle: null
+            includeInCards: false
+            instructions: null
+            label: null
+            providesThumbs: false
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d0aba7b4-017e-4131-956e-68143e169ba3
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: bc8ac34b-1f16-46f6-971b-e8a2dc916761
+        userCondition: null
+handle: footer
+hasTitleField: false
+icon: compass
+name: Footer
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site

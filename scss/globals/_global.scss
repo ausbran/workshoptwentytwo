@@ -1,0 +1,190 @@
+html {
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+  margin: 0;
+  transition: background-color 0.8s $ease;
+}
+* {
+  box-sizing: border-box;
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0;
+  background: transparent;
+}
+*::selection {
+  background-color: $orange;
+}
+.no-scroll {
+  overflow: hidden;
+}
+.visible {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.hidden {
+  visibility: hidden;
+  opacity: 0;
+}
+.error-text {
+  margin: 100px;
+  text-align: center;
+  font-size: 2em;
+  font-weight: 600;
+  @include flex-center;
+}
+.no-footer footer {
+  display: none;
+}
+.noselect {
+  -webkit-touch-callout: none; /* iOS Safari */
+  -webkit-user-select: none; /* Safari */
+  -khtml-user-select: none; /* Konqueror HTML */
+  -moz-user-select: none; /* Old versions of Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
+}
+.anchor-overlay {
+  z-index: 3;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+}
+a,
+a:hover {
+  text-decoration: none;
+}
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  opacity: 0;
+  z-index: 1;
+}
+ul {
+  margin-block-start: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  padding-inline-start: 0;
+}
+img,
+picture,
+figure {
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -o-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  -ms-user-drag: none;
+  user-drag: none;
+}
+.scroll {
+  overflow: scroll;
+}
+.lock {
+  overflow: hidden;
+}
+.active {
+  opacity: 1;
+  visibility: visible;
+}
+.gradient:before,
+.gradient-top:after {
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.4;
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: rgb(0, 0, 0);
+  background: -moz-linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  background: -webkit-linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#000000",endColorstr="#000000",GradientType=1);
+}
+.gradient-top:after {
+  top: 0;
+  bottom: unset;
+  opacity: 0.2;
+  height: 10%;
+  @include transform(rotate(180deg));
+}
+.background {
+  img,
+  video {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    position: absolute;
+    left: 0;
+  }
+}
+.scale {
+  .background,
+  img,
+  video {
+    transition: $transition-medium;
+    @include transform(scale(1));
+  }
+  &:hover {
+    .background,
+    img,
+    video {
+      @include transform(scale(1.02));
+    }
+  }
+}
+// scroll fade in animation
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s,
+    transform 0.8s !important;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in.fade-in--offscreen {
+  opacity: 0 !important;
+  transform: translateY(20px) !important;
+}
+
+.fade-in[data-cascade] {
+  transition-delay: calc(var(--animation-order) * 0.1s) !important;
+}

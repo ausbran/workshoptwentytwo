@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: homeSections
+instructions: null
+name: 'Home Sections'
+searchable: false
+settings:
+  createButtonLabel: 'New section'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - cc891148-699e-4d44-9638-f5c2267e4c48 # Home Section
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: 4
+  minEntries: 1
+  pageSize: 50
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: true
+  viewMode: cards
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

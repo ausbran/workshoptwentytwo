@@ -1,0 +1,13 @@
+{% if buttons|length %}
+	<div class="buttons">
+		{% for block in buttons %}
+			{% set link = block.buttonLink %}
+			{# {% set style = block.buttonStyle ?? 'primary' %} #}
+			{% if link %}
+				<a href="{{ link.url }}" {% if link.target %} target="{{ link.target }}" rel="noopener" {% endif %} class="btn {# {{ style }} #}">
+					{{ link.label }}
+				</a>
+			{% endif %}
+		{% endfor %}
+	</div>
+{% endif %}

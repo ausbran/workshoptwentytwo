@@ -1,0 +1,38 @@
+nav {
+  width: 100vw;
+  height: 160px;
+  z-index: 5;
+  position: fixed;
+  left: 0;
+  right: 0;
+  margin: auto;
+  max-width: $max-width;
+  padding: $padding-small $padding 2rem;
+  background-color: $white;
+  a {
+    height: 100%;
+    display: inline-block;
+    svg {
+      height: inherit;
+      width: auto;
+      * {
+        transition: $transition;
+      }
+      &:hover {
+        * {
+          fill: $orange;
+        }
+      }
+    }
+  }
+  @include respond-to-max(1200px) {
+    padding-right: $padding-medium;
+    padding-left: $padding-medium;
+  }
+  @include respond-to-max($desktop) {
+    position: static;
+    padding-bottom: 1.5rem;
+    padding-left: $padding-small;
+    padding-right: $padding-small;
+  }
+}

@@ -1,0 +1,36 @@
+headingLevels:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+name: Simple
+options:
+  alignment:
+    options:
+      - left
+      - right
+  fontSize:
+    options:
+      - tiny
+      - small
+      - big
+      - huge
+toolbar:
+  - heading
+  - '|'
+  - bold
+  - underline
+  - italic
+  - horizontalLine
+  - alignment
+  - fontSize
+  - bulletedList
+  - outdent
+  - indent
+  - insertImage
+  - mediaEmbed
+  - htmlEmbed
+  - link
+  - sourceEditing

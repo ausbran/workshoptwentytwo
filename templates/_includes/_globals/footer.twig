@@ -1,0 +1,26 @@
+<footer>
+	<div class="footer-links">
+		{% set buttons = footer.buttons.all() %}
+
+		{% if buttons|length %}
+			<div class="buttons">
+				{% for block in buttons %}
+					{% set link = block.buttonLink %}
+					{# {% set style = block.buttonStyle ?? 'primary' %} #}
+					{% if link %}
+						<a href="{{ link.url }}" {% if link.target %} target="{{ link.target }}" rel="noopener" {% endif %} class="btn {# {{ style }} #}">
+							{{ link.label }}
+						</a>
+					{% endif %}
+					{% if not loop.last %}
+						<span class="separator">|</span>
+					{% endif %}
+				{% endfor %}
+			</div>
+		{% endif %}
+
+
+		<p class="copyright">&copy;{{ 'now' | date('Y') }}
+			{{ siteName }}. All Rights Reserved.</p>
+	</div>
+</footer>

@@ -1,0 +1,7 @@
+/.env
+/.idea
+/vendor
+.DS_Store
+/craft/storage/*
+!/craft/storage/rebrand
+/node_modules

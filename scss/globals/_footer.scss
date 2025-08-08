@@ -1,0 +1,38 @@
+footer {
+  max-width: $max-width;
+  width: 100%;
+  margin: 0 auto;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 3.5rem $padding $padding-small;
+  margin: auto;
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  background-color: $white;
+  z-index: 7;
+  * {
+    font-size: 0.9rem;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    .buttons {
+      margin-right: 30px;
+    }
+    .copyright {
+      color: #cfcfcf;
+    }
+  }
+  @include respond-to-max(1200px) {
+    padding-right: $padding-medium;
+    padding-left: $padding-medium;
+  }
+  @include respond-to-max($desktop) {
+    position: static;
+  }
+}

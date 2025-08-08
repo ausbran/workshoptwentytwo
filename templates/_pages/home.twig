@@ -1,0 +1,33 @@
+{% extends "index" %}
+
+{% block content %}
+	{% set sections = entry.homeSections.all() %}
+
+	<div class="columns">
+		<div class="column text">
+			{% for block in sections %}
+				<div class="text-block" data-index="{{ loop.index0 }}">
+					{% include '_includes/_icons/close' %}
+					{{ block.text }}
+				</div>
+			{% endfor %}
+		</div>
+
+		<div class="column images">
+			{% set corners = ['top-left', 'top-right', 'bottom-left', 'bottom-right'] %}
+
+			{% for block in sections %}
+				{% set corner = corners[loop.index0 % corners|length] %}
+				<div class="image-button corner-{{ corner }}" data-index="{{ loop.index0 }}">
+					{% include '_includes/_svg/square.svg' %}
+					{% include '_includes/_blocks/asset' with { asset: block.asset.one() } only %}
+					<div class="overlay-text">
+						<h1>{{ block.title }}</h1>
+						<div class="bg"></div>
+					</div>
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+
+{% endblock %}

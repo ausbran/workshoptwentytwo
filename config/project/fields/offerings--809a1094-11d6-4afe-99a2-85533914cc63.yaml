@@ -1,0 +1,117 @@
+columnSuffix: null
+handle: offerings
+instructions: null
+name: Offerings
+searchable: false
+settings:
+  fieldLayouts:
+    __assoc__:
+      -
+        - ef1f1ee9-2d11-49fa-b018-cf8d14d6c0f3
+        -
+          __assoc__:
+            0:
+              - tabs
+              -
+                -
+                  __assoc__:
+                    0:
+                      - name
+                      - Content
+                    1:
+                      - uid
+                      - cd6579cc-e640-4307-883f-98374debc03a
+                    4:
+                      - elements
+                      -
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            1:
+                              - handle
+                              - sectionTitle
+                            2:
+                              - label
+                              - Title
+                            6:
+                              - required
+                              - false
+                            7:
+                              - providesThumbs
+                              - false
+                            8:
+                              - includeInCards
+                              - false
+                            9:
+                              - width
+                              - 100
+                            10:
+                              - dateAdded
+                              - '2025-07-07T21:56:57+00:00'
+                            11:
+                              - uid
+                              - 96e3f30f-a44e-47bd-a4e8-7350e23259b5
+                            14:
+                              - fieldUid
+                              - edafdc49-686f-4986-a0a6-daa9564bad0b # Plain Text
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            6:
+                              - required
+                              - false
+                            7:
+                              - providesThumbs
+                              - false
+                            8:
+                              - includeInCards
+                              - false
+                            9:
+                              - width
+                              - 100
+                            10:
+                              - dateAdded
+                              - '2025-07-07T21:46:54+00:00'
+                            11:
+                              - uid
+                              - 85e63679-907e-4c2c-8c82-9e9c6989cf93
+                            14:
+                              - fieldUid
+                              - ac878217-8082-4665-b3b9-8ba4fd262fdf # Asset
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            6:
+                              - required
+                              - false
+                            7:
+                              - providesThumbs
+                              - false
+                            8:
+                              - includeInCards
+                              - false
+                            9:
+                              - width
+                              - 100
+                            10:
+                              - dateAdded
+                              - '2025-07-07T21:56:57+00:00'
+                            11:
+                              - uid
+                              - d5399d35-82e2-4047-9138-579a79f43f1b
+                            14:
+                              - fieldUid
+                              - 8866d906-3e82-4502-84cf-406b0d87c20f # Text
+            3:
+              - cardThumbAlignment
+              - end
+  viewMode: grouped
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\ContentBlock

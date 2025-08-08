@@ -1,0 +1,45 @@
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+.anchor {
+  .btn-arrow {
+    @include transform(rotate(90deg));
+  }
+}
+.hover {
+  transition: $transition;
+  &:hover {
+    opacity: 0.5;
+    @include transform(translate3d(0, -1px, 0));
+  }
+}
+.btn {
+  gap: 8px;
+  width: fit-content;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: $black;
+  transition: $transition;
+  border: none;
+  white-space: nowrap;
+  &:hover {
+    color: $orange;
+  }
+  &.close {
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+    background: $orange;
+    border-radius: 100px;
+    svg {
+      * {
+        stroke: $white;
+      }
+    }
+  }
+}

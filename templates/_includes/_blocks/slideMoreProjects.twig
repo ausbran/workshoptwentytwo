@@ -1,0 +1,29 @@
+<div class="slide project">
+    <a href="{{ slide.url }}" data-project-id="{{ slide.id }}">
+        <div class="project-image image scale {% if height is defined %}{{ height }}{% endif %}" data-project-id="{{ slide.id }}">
+            {% if slide.projectImages is defined %}
+                {% set asset = slide.projectImages.one() %}
+                {% if asset %}
+                    {% include '_includes/_blocks/asset' %}
+                {% endif %}
+            {% endif %}
+        </div>
+    </a>
+    <div class="text">
+        {% include '_projects/projectInfo' with {
+            entry: slide,
+            size: 'h4',
+            fadeIn: false
+        } %}
+        {% include '_includes/_blocks/button' with {
+            link: slide.url,
+            label: 'Explore Project',
+            firstArrow: 'red-arrow',
+            secondArrow: 'black-arrow',
+            fadeIn: false,
+            attributes: {
+                'data-project-id':slide.id
+            }
+        } %}
+    </div>
+</div>

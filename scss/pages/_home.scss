@@ -1,0 +1,276 @@
+.columns {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+  height: 100vh;
+  padding: $padding;
+  position: relative;
+  max-width: $max-width;
+  margin: auto;
+
+  .column {
+    height: 100%;
+
+    &.text {
+      width: calc(100vw - 620px - $padding * 2);
+      position: relative;
+      z-index: 2;
+
+      .text-block {
+        padding: $padding 0;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        position: absolute;
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease,
+          visibility 0s linear 0.5s; // hide visibility *after* fade out
+
+        @include transform(translateY(0)); // base value required for animation
+
+        .close {
+          display: none;
+        }
+
+        &.active {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          position: relative;
+          transition:
+            opacity 0.5s ease,
+            transform 0.5s ease,
+            visibility 0s linear 0s; // show visibility instantly
+        }
+
+        &.active-entering {
+          @include transform(translateY(10px)); // enters from below
+        }
+
+        &.hidden {
+          display: none;
+        }
+
+        div {
+          font-size: 1.125rem;
+          line-height: 1.6;
+        }
+      }
+    }
+
+    &.images {
+      z-index: 10;
+      height: calc(100vh - $padding * 2);
+      max-height: 800px;
+      width: 550px;
+      position: fixed;
+      right: $padding;
+      bottom: $padding;
+      top: $padding;
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      margin: auto;
+      gap: 5vh;
+
+      .image-button {
+        position: relative;
+        cursor: pointer;
+        overflow: hidden;
+        padding: 11px; // spacing for corner SVGs
+        margin: -11px;
+
+        img {
+          object-fit: cover;
+          object-position: center;
+          display: block;
+          width: 100%;
+          height: 100%;
+          transition: transform 0.4s ease;
+        }
+
+        .overlay-text {
+          z-index: 3;
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          width: 100%;
+          height: 100%;
+          padding: 2rem;
+          text-align: center;
+          opacity: 0;
+          transition: opacity 0.3s ease;
+          @include flex-center;
+
+          h1 {
+            color: $white;
+            font-size: 24px;
+            z-index: 2;
+            position: relative;
+          }
+
+          .bg {
+            position: absolute;
+            width: calc(100% - 22px);
+            height: calc(100% - 22px);
+            background: #66442a;
+            z-index: 1;
+            opacity: 0.5;
+          }
+        }
+
+        svg {
+          position: absolute;
+          opacity: 0;
+          transition: $transition;
+        }
+
+        // Active state
+        &.active,
+        &:hover {
+          .overlay-text {
+            opacity: 1;
+          }
+        }
+
+        &.active {
+          svg {
+            opacity: 1;
+          }
+        }
+
+        // Corner position rules
+        &.corner-top-left svg {
+          top: 0;
+          left: 0;
+        }
+
+        &.corner-top-right svg {
+          top: 0;
+          right: 0;
+          @include transform(rotate(90deg));
+        }
+
+        &.corner-bottom-left svg {
+          bottom: 0;
+          left: 0;
+          @include transform(rotate(270deg));
+        }
+
+        &.corner-bottom-right svg {
+          bottom: 0;
+          right: 0;
+          @include transform(rotate(180deg));
+        }
+      }
+    }
+  }
+
+  @include respond-to-height(1200px) {
+    .column.text .text-block {
+      padding: 10rem 0;
+    }
+  }
+  @include respond-to-height(1330px) {
+    .column.text .text-block {
+      margin: auto;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+
+  @include respond-to($max-width) {
+    .column.images {
+      right: calc((100vw - ($max-width - 190px)) / 2);
+    }
+
+    .column.text {
+      width: 50%;
+    }
+  }
+
+  @include respond-to-max(1200px) {
+    padding: $padding-medium;
+    .column.images {
+      right: $padding-medium;
+      gap: 3vh;
+    }
+    .column.text {
+      width: calc(100vw - 720px);
+    }
+  }
+
+  @include respond-to-max($desktop) {
+    padding-top: 20px;
+    padding-left: $padding-small;
+    padding-right: $padding-small;
+    .column.text {
+      position: fixed;
+      width: 100%;
+      overflow: scroll;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      background-color: $white;
+      @include transform(translateX(-100%));
+      transition: $transition;
+      &.active {
+        @include transform(translateX(0%));
+      }
+      .text-block {
+        padding: $padding-small;
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease,
+          visibility 0s linear 0.3s;
+        &.active {
+          transition:
+            opacity 0.3s ease,
+            transform 0.3s ease,
+            visibility 0s linear 0s;
+        }
+        .close {
+          display: flex;
+          margin-bottom: 30px;
+        }
+      }
+    }
+    .column.images {
+      padding-bottom: 30px;
+      z-index: 1;
+      width: 100%;
+      position: static;
+      display: flex;
+      flex-direction: column;
+      max-height: unset;
+      height: unset;
+      gap: 25px;
+      .image-button {
+        height: calc(100vh - 220px);
+        min-height: 400px;
+        max-height: 800px;
+        .overlay-text .bg {
+          // height: calc(100% - 11px);
+          // top: 11px;
+        }
+        &.active,
+        &:hover,
+        &.in-view {
+          .overlay-text {
+            opacity: 1;
+          }
+        }
+        &.active,
+        &.in-view {
+          svg {
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+}
